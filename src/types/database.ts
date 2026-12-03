@@ -1,5 +1,11 @@
 export type UserRole = "buyer" | "seller" | "agent" | "admin";
 
+export type ListingType = "buy" | "rent" | "pg" | "commercial";
+
+export type FurnishingType = "unfurnished" | "semi_furnished" | "furnished";
+
+export type PossessionStatus = "ready_to_move" | "under_construction";
+
 export type PropertyType = "Apartment" | "House" | "Villa" | "Plot" | "Commercial";
 
 export type PropertyStatus = "pending" | "active" | "sold" | "archived";
@@ -33,12 +39,16 @@ export interface PublicProperty {
   title: string;
   description: string;
   price: number;
+  listing_type?: ListingType;
   property_type: PropertyType;
   city: string;
   area: string;
   bedrooms: number;
   bathrooms: number;
   size_sqft: number;
+  furnishing?: FurnishingType;
+  possession_status?: PossessionStatus;
+  is_verified?: boolean;
   amenities: string[];
   status: PropertyStatus;
   created_at: string;

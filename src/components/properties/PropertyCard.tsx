@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Bath, BedDouble, MapPin, Maximize2 } from "lucide-react";
+import { Bath, BedDouble, MapPin, Maximize2, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { formatPrice } from "@/lib/utils";
@@ -24,9 +24,22 @@ export function PropertyCard({ property }: PropertyCardProps) {
             alt={property.title}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
-          <Badge className="absolute left-3 top-3 bg-background/90 text-foreground backdrop-blur-sm">
-            {property.property_type}
-          </Badge>
+          <div className="absolute left-3 top-3 flex items-center gap-1.5">
+            <Badge className="bg-background/90 text-foreground backdrop-blur-sm">
+              {property.property_type}
+            </Badge>
+            {property.listing_type && (
+              <Badge variant="secondary" className="uppercase text-[10px]">
+                {property.listing_type === "buy" ? "For Sale" : property.listing_type}
+              </Badge>
+            )}
+          </div>
+          {property.is_verified && (
+            <Badge className="absolute right-3 top-3 bg-emerald-600 text-white gap-1">
+              <ShieldCheck className="h-3 w-3" />
+              Verified
+            </Badge>
+          )}
         </div>
         <CardContent className="p-4 space-y-2.5">
           <div className="flex items-start justify-between gap-2">
@@ -35,6 +48,9 @@ export function PropertyCard({ property }: PropertyCardProps) {
             </h3>
             <span className="font-bold text-primary whitespace-nowrap">
               {formatPrice(property.price)}
+              {(property.listing_type === "rent" || property.listing_type === "pg") && (
+                <span className="text-xs font-normal text-muted-foreground">/mo</span>
+              )}
             </span>
           </div>
 
