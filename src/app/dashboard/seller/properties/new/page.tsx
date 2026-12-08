@@ -155,17 +155,27 @@ export default function NewPropertyWizardPage() {
           .from("property-images")
           .upload(filePath, file);
 
-        if (!uploadError) {
-          const {
-            data: { publicUrl },
-          } = supabase.storage.from("property-images").getPublicUrl(filePath);
+        if (uploadError) {
+          setError(`Photo upload failed (${file.name}): ${uploadError.message}`);
+          setLoading(false);
+          return;
+        }
 
-          await supabase.from("property_images").insert({
-            property_id: inserted.id,
-            url: publicUrl,
-            is_primary: i === 0,
-            display_order: i,
-          });
+        const {
+          data: { publicUrl },
+        } = supabase.storage.from("property-images").getPublicUrl(filePath);
+
+        const { error: imgInsertError } = await supabase.from("property_images").insert({
+          property_id: inserted.id,
+          url: publicUrl,
+          is_primary: i === 0,
+          display_order: i,
+        });
+
+        if (imgInsertError) {
+          setError(`Failed to save photo record (${file.name}): ${imgInsertError.message}`);
+          setLoading(false);
+          return;
         }
       }
     }
