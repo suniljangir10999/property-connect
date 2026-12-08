@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { ContactAgentModal } from "@/components/inquiries/ContactAgentModal";
 import { PropertyGallery } from "@/components/properties/PropertyGallery";
+import { WhatsAppEnquiryButton } from "@/components/properties/WhatsAppEnquiryButton";
+import { ReportListingModal } from "@/components/properties/ReportListingModal";
 import { formatPrice } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -131,6 +133,12 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
               </div>
 
               <ContactAgentModal propertyId={property.id} propertyTitle={property.title} />
+
+              <WhatsAppEnquiryButton propertyId={property.id} propertyTitle={property.title} />
+
+              <div className="flex justify-center pt-1">
+                <ReportListingModal propertyId={property.id} />
+              </div>
 
               <div className="flex items-start gap-2.5 rounded-lg bg-muted/60 p-3 text-xs text-muted-foreground">
                 <ShieldCheck className="h-4 w-4 text-primary shrink-0 mt-0.5" />
