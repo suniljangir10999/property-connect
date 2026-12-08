@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { ContactAgentModal } from "@/components/inquiries/ContactAgentModal";
+import { PropertyGallery } from "@/components/properties/PropertyGallery";
 import { formatPrice } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -50,31 +51,7 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
       </Link>
 
       {/* Image Gallery */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="md:col-span-2 aspect-[16/10] overflow-hidden rounded-xl bg-muted">
-          <img
-            src={gallery[0]}
-            alt={property.title}
-            className="h-full w-full object-cover"
-          />
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-1 gap-4">
-          {gallery.slice(1, 3).map((url, idx) => (
-            <div key={idx} className="aspect-[16/10] overflow-hidden rounded-xl bg-muted">
-              <img
-                src={url}
-                alt={`${property.title} ${idx + 2}`}
-                className="h-full w-full object-cover"
-              />
-            </div>
-          ))}
-          {gallery.length === 1 && (
-            <div className="hidden md:flex items-center justify-center rounded-xl border border-dashed border-border bg-muted/30 text-sm text-muted-foreground">
-              No additional photos
-            </div>
-          )}
-        </div>
-      </div>
+      <PropertyGallery images={gallery} title={property.title} />
 
       {/* Main Content */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
