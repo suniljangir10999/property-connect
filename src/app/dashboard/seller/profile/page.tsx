@@ -32,15 +32,18 @@ export default function SellerProfilePage() {
         .from("profiles")
         .select("*")
         .eq("id", user.id)
-        .single();
+        .maybeSingle();
 
       if (profile) {
         setFullName(profile.full_name || "");
-        setPhone(profile.phone || "");
+        setPhone(profile.phone || user.phone || "");
         setEmail(profile.email || user.email || "");
         if (Array.isArray(profile.documents) && profile.documents[0]?.url) {
           setDocUrl(profile.documents[0].url);
         }
+      } else {
+        setPhone(user.phone || "");
+        setEmail(user.email || "");
       }
       setLoading(false);
     }
@@ -63,15 +66,15 @@ export default function SellerProfilePage() {
 
     const { error: updateError } = await supabase
       .from("profiles")
-      .update({
+      .upsert({
+        id: user.id,
         full_name: fullName,
         phone,
         email,
         documents,
         is_profile_complete: Boolean(fullName.trim() && phone.trim() && email.trim()),
         updated_at: new Date().toISOString(),
-      })
-      .eq("id", user.id);
+      });
 
     setSaving(false);
     if (updateError) {
@@ -163,7 +166,7 @@ export default function SellerProfilePage() {
               {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Save Profile
             </Button>
-            {saved && (
+            {(saved || Boolean(fullName.trim() && phone.trim() && email.trim())) && (
               <Button
                 type="button"
                 variant="outline"

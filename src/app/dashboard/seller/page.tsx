@@ -37,38 +37,13 @@ export default async function SellerDashboardPage() {
             Manage your seller profile and property listings
           </p>
         </div>
-        {isComplete ? (
-          <Link href="/dashboard/seller/properties/new">
-            <Button className="gap-2">
-              <PlusCircle className="h-4 w-4" />
-              Add Property
-            </Button>
-          </Link>
-        ) : (
-          <Link href="/dashboard/seller/profile">
-            <Button variant="outline">Complete Profile First</Button>
-          </Link>
-        )}
+        <Link href="/dashboard/seller/properties/new">
+          <Button className="gap-2">
+            <PlusCircle className="h-4 w-4" />
+            Add Property
+          </Button>
+        </Link>
       </div>
-
-      {!isComplete && (
-        <div className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-900">
-          <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
-          <div className="space-y-1 text-sm">
-            <p className="font-semibold">Seller Profile Incomplete</p>
-            <p>
-              You must complete your Seller Profile (full name, phone, email) before you can
-              add properties.
-            </p>
-            <Link
-              href="/dashboard/seller/profile"
-              className="inline-block font-semibold underline mt-1"
-            >
-              Complete Seller Profile →
-            </Link>
-          </div>
-        </div>
-      )}
 
       {!properties || properties.length === 0 ? (
         <Card>

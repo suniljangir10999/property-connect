@@ -90,6 +90,25 @@ export default async function DashboardLayout({
               <Building2 className="h-4 w-4 text-muted-foreground" />
               Public Listings
             </Link>
+
+            {role !== "seller" && (
+              <>
+                <Link
+                  href="/dashboard/seller/profile"
+                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 hover:bg-accent"
+                >
+                  <UserCheck className="h-4 w-4 text-primary" />
+                  Profile
+                </Link>
+                <Link
+                  href="/dashboard/seller/properties/new"
+                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 hover:bg-accent"
+                >
+                  <PlusCircle className="h-4 w-4 text-primary" />
+                  Add a Property
+                </Link>
+              </>
+            )}
           </nav>
         </aside>
 

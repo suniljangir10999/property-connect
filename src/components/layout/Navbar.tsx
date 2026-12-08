@@ -10,6 +10,7 @@ import type { Profile } from "@/types/database";
 
 export function Navbar() {
   const router = useRouter();
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -21,14 +22,16 @@ export function Navbar() {
         data: { user },
       } = await supabase.auth.getUser();
       if (!user) {
+        setIsLoggedIn(false);
         setProfile(null);
         return;
       }
+      setIsLoggedIn(true);
       const { data } = await supabase
         .from("profiles")
         .select("*")
         .eq("id", user.id)
-        .single();
+        .maybeSingle();
       setProfile(data);
     }
 
@@ -46,6 +49,7 @@ export function Navbar() {
   async function handleSignOut() {
     const supabase = createClient();
     await supabase.auth.signOut();
+    setIsLoggedIn(false);
     setProfile(null);
     router.push("/");
     router.refresh();
@@ -58,7 +62,7 @@ export function Navbar() {
       ? "/dashboard/agent"
       : profile?.role === "admin"
       ? "/dashboard/admin"
-      : "/properties";
+      : "/dashboard/seller/profile";
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur">
@@ -72,7 +76,7 @@ export function Navbar() {
           <Link href="/properties" className="text-foreground/80 hover:text-primary transition-colors">
             Browse Properties
           </Link>
-          {profile && (
+          {isLoggedIn && (
             <Link href={dashboardHref} className="text-foreground/80 hover:text-primary transition-colors">
               Dashboard
             </Link>
@@ -80,12 +84,12 @@ export function Navbar() {
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
-          {profile ? (
+          {isLoggedIn ? (
             <>
               <Link href={dashboardHref}>
                 <Button variant="outline" size="sm" className="gap-2">
                   <User className="h-4 w-4" />
-                  <span className="capitalize">{profile.role}</span>
+                  <span className="capitalize">{profile?.role || "Profile"}</span>
                 </Button>
               </Link>
               <Button variant="ghost" size="sm" onClick={handleSignOut} className="gap-1.5">
