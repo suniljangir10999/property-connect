@@ -8,7 +8,7 @@ export function Footer() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2 font-semibold text-foreground">
             <Building2 className="h-5 w-5 text-primary" />
-            <span>PropertyConnect</span>
+            <span>SJ Properties Group</span>
           </div>
           <p className="text-sm text-muted-foreground text-center">
             Trusted, agent-mediated real estate marketplace. Seller privacy protected.

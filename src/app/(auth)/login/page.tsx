@@ -93,7 +93,7 @@ export default function LoginPage() {
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
             <Building2 className="h-6 w-6" />
           </div>
-          <CardTitle className="text-2xl font-bold">Login to PropertyConnect</CardTitle>
+          <CardTitle className="text-2xl font-bold">Login to SJ Properties Group</CardTitle>
           <CardDescription>
             Sign in with your mobile number (OTP) or Google account
           </CardDescription>
@@ -188,7 +188,7 @@ export default function LoginPage() {
           </Button>
 
           <p className="text-center text-xs text-muted-foreground">
-            New to PropertyConnect?{" "}
+            New to SJ Properties Group?{" "}
             <Link href="/register" className="font-semibold text-primary hover:underline">
               Post Property Free
             </Link>

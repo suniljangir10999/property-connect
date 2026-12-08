@@ -45,12 +45,12 @@ const CATEGORIES = [
 ];
 
 const POPULAR_CITIES = [
-  "Mumbai",
-  "Delhi NCR",
-  "Bangalore",
-  "Pune",
-  "Hyderabad",
-  "Chennai",
+  "Nagaur",
+  "Jodhpur",
+  "Jaipur",
+  "Merta",
+  "Makrana",
+  "Phalodi",
 ];
 
 export default async function HomePage() {
@@ -179,7 +179,7 @@ export default async function HomePage() {
             <Building2 className="mx-auto h-10 w-10 text-muted-foreground/50" />
             <h3 className="mt-3 font-semibold">No properties listed yet</h3>
             <p className="mt-1 text-sm text-muted-foreground">
-              Be the first to list a property on PropertyConnect.
+              Be the first to list a property on SJ Properties Group.
             </p>
           </div>
         )}

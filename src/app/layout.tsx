@@ -4,7 +4,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "PropertyConnect | Modern Real Estate Marketplace",
+  title: "SJ Properties Group | Modern Real Estate Marketplace",
   description:
     "Browse verified properties with complete privacy. Connect with dedicated agents for seamless buying and selling.",
 };

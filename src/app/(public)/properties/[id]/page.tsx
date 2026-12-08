@@ -144,7 +144,7 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
                 <ShieldCheck className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                 <span>
                   Seller contact details are kept private. Your inquiry goes directly to a
-                  verified PropertyConnect agent who will assist you.
+                  verified SJ Properties Group agent who will assist you.
                 </span>
               </div>
             </CardContent>

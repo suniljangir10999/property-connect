@@ -81,7 +81,7 @@ export function ContactAgentModal({ propertyId, propertyTitle }: ContactAgentMod
                 <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
                 <h3 className="text-xl font-bold">Inquiry Sent to Agent!</h3>
                 <p className="text-sm text-muted-foreground">
-                  Your inquiry has been routed to the assigned PropertyConnect agent. They will
+                  Your inquiry has been routed to the assigned SJ Properties Group agent. They will
                   contact you shortly and coordinate with the seller.
                 </p>
                 <Button
