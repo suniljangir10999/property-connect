@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Building2, LogOut, Menu, User, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
+import { AdminNotificationsBell } from "@/components/layout/AdminNotificationsBell";
 import type { Profile } from "@/types/database";
 
 export function Navbar() {
@@ -89,6 +90,7 @@ export function Navbar() {
         <div className="hidden md:flex items-center gap-3">
           {isLoggedIn ? (
             <>
+              {profile?.role === "admin" && <AdminNotificationsBell />}
               <Link href={dashboardHref}>
                 <Button variant="outline" size="sm" className="gap-2">
                   <User className="h-4 w-4" />
