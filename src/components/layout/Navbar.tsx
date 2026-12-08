@@ -76,6 +76,9 @@ export function Navbar() {
           <Link href="/properties" className="text-foreground/80 hover:text-primary transition-colors">
             Browse Properties
           </Link>
+          <Link href="/requirements" className="text-foreground/80 hover:text-primary transition-colors">
+            Post Requirement
+          </Link>
           {isLoggedIn && (
             <Link href={dashboardHref} className="text-foreground/80 hover:text-primary transition-colors">
               Dashboard

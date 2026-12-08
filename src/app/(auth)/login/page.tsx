@@ -57,7 +57,7 @@ export default function LoginPage() {
     const formatted = formatPhone(phone);
     const { error: verifyError } = await supabase.auth.verifyOtp({
       phone: formatted,
-      token: otp,
+      token: otp.trim(),
       type: "sms",
     });
 
@@ -77,7 +77,7 @@ export default function LoginPage() {
     const { error: oauthError } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/dashboard/seller`,
+        redirectTo: `${window.location.origin}/auth/callback?next=/dashboard/seller`,
       },
     });
     if (oauthError) {

@@ -8,6 +8,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { CategoryDetailsFields } from "@/components/properties/CategoryDetailsFields";
+import {
+  AREA_UNITS,
+  PROPERTY_CATEGORIES,
+  type AreaUnit,
+  type PropertyCategoryId,
+} from "@/lib/categories";
 import type { FurnishingType, ListingType, PossessionStatus, PropertyType } from "@/types/database";
 
 const STEPS = [
@@ -42,6 +49,10 @@ export default function NewPropertyWizardPage() {
   // Step 1
   const [listingType, setListingType] = useState<ListingType>("buy");
   const [propertyType, setPropertyType] = useState<PropertyType>("Apartment");
+  const [category, setCategory] = useState<PropertyCategoryId>("residential");
+  const [subcategory, setSubcategory] = useState("Flat / Apartment");
+  const [areaUnit, setAreaUnit] = useState<AreaUnit>("sqft");
+  const [details, setDetails] = useState<Record<string, string>>({});
 
   // Step 2
   const [city, setCity] = useState("");
@@ -129,6 +140,15 @@ export default function NewPropertyWizardPage() {
         property_type: propertyType,
         city: city.trim(),
         area: area.trim(),
+        category,
+        subcategory,
+        transaction_type: listingType === "buy" ? "sale" : listingType,
+        area_value: Number(sizeSqft) || 0,
+        area_unit: areaUnit,
+        state: "Rajasthan",
+        district: city.trim(),
+        locality: area.trim(),
+        details,
         bedrooms: Number(bedrooms) || 0,
         bathrooms: Number(bathrooms) || 0,
         size_sqft: Number(sizeSqft) || 1000,
@@ -274,6 +294,49 @@ export default function NewPropertyWizardPage() {
             <div className="space-y-5">
               <h1 className="text-2xl font-bold">Fill out basic details</h1>
               <div className="space-y-2">
+                <Label>Property Category</Label>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {PROPERTY_CATEGORIES.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => {
+                        setCategory(cat.id);
+                        setSubcategory(cat.subcategories[0]);
+                        setAreaUnit(cat.defaultAreaUnit);
+                      }}
+                      className={`rounded-lg px-3 py-2 text-left text-xs border ${
+                        category === cat.id
+                          ? "border-primary bg-primary/10 text-primary font-semibold"
+                          : "border-border text-muted-foreground"
+                      }`}
+                    >
+                      <div>{cat.label}</div>
+                      <div className="text-[10px] opacity-75">{cat.hindiLabel}</div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="subcategory">Subcategory</Label>
+                <select
+                  id="subcategory"
+                  value={subcategory}
+                  onChange={(e) => setSubcategory(e.target.value)}
+                  className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                >
+                  {(
+                    PROPERTY_CATEGORIES.find((c) => c.id === category)?.subcategories || []
+                  ).map((sub) => (
+                    <option key={sub} value={sub}>
+                      {sub}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="space-y-2">
                 <Label>I&apos;m looking to</Label>
                 <div className="flex flex-wrap gap-2">
                   {(
@@ -374,14 +437,27 @@ export default function NewPropertyWizardPage() {
               <h1 className="text-2xl font-bold">Tell us about your property</h1>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="size">Area (sq.ft.) *</Label>
-                  <Input
-                    id="size"
-                    type="number"
-                    placeholder="e.g. 1250"
-                    value={sizeSqft}
-                    onChange={(e) => setSizeSqft(e.target.value)}
-                  />
+                  <Label htmlFor="size">Area &amp; Unit *</Label>
+                  <div className="flex gap-2">
+                    <Input
+                      id="size"
+                      type="number"
+                      placeholder="e.g. 1250"
+                      value={sizeSqft}
+                      onChange={(e) => setSizeSqft(e.target.value)}
+                    />
+                    <select
+                      value={areaUnit}
+                      onChange={(e) => setAreaUnit(e.target.value as AreaUnit)}
+                      className="rounded-md border border-input bg-background px-3 py-2 text-sm"
+                    >
+                      {AREA_UNITS.map((u) => (
+                        <option key={u.id} value={u.id}>
+                          {u.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="price">Expected Price (₹) *</Label>
@@ -391,6 +467,14 @@ export default function NewPropertyWizardPage() {
                     placeholder="e.g. 4500000"
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
+                  />
+                </div>
+                <div className="sm:col-span-2 space-y-2 pt-2">
+                  <Label>Category-Specific Details</Label>
+                  <CategoryDetailsFields
+                    category={category}
+                    details={details}
+                    onChange={(k, v) => setDetails((prev) => ({ ...prev, [k]: v }))}
                   />
                 </div>
                 <div className="space-y-2">

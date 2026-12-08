@@ -33,6 +33,9 @@ export default function RegisterPage() {
   const [subType, setSubType] = useState<string>("Flat/Apartment");
   const [userType, setUserType] = useState<"Owner" | "Broker">("Owner");
   const [phone, setPhone] = useState("");
+  const [otp, setOtp] = useState("");
+  const [otpSent, setOtpSent] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -41,9 +44,39 @@ export default function RegisterPage() {
   const handleStartNow = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setMessage(null);
     const digits = phone.replace(/\D/g, "");
     if (digits.length < 10) {
       setError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+
+    const formattedPhone = `+91${digits.slice(-10)}`;
+    setLoading(true);
+
+    if (!otpSent) {
+      const { error: otpError } = await supabase.auth.signInWithOtp({
+        phone: formattedPhone,
+      });
+      setLoading(false);
+      if (otpError) {
+        setError(otpError.message);
+        return;
+      }
+      setOtpSent(true);
+      setMessage(`OTP sent to ${formattedPhone}`);
+      return;
+    }
+
+    const { error: verifyError } = await supabase.auth.verifyOtp({
+      phone: formattedPhone,
+      token: otp.trim(),
+      type: "sms",
+    });
+    setLoading(false);
+
+    if (verifyError) {
+      setError(verifyError.message);
       return;
     }
 
@@ -52,10 +85,11 @@ export default function RegisterPage() {
       category,
       sub_type: subType,
       user_type: userType,
-      phone: `+91${digits.slice(-10)}`,
+      phone: formattedPhone,
     });
 
     router.push(`/dashboard/seller/properties/new?${params.toString()}`);
+    router.refresh();
   };
 
   const handleGoogleSignup = async () => {
@@ -64,7 +98,7 @@ export default function RegisterPage() {
     const { error: oauthError } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/dashboard/seller/properties/new`,
+        redirectTo: `${window.location.origin}/auth/callback?next=/dashboard/seller/properties/new`,
       },
     });
     if (oauthError) {
@@ -214,14 +248,34 @@ export default function RegisterPage() {
                     <span className="rounded-md border border-border bg-muted px-3 py-2 text-sm font-medium shrink-0">
                       +91 IND
                     </span>
-                    <Input
+                      <Input
                       type="tel"
                       placeholder="Mobile Number"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
+                      disabled={otpSent}
                       required
                     />
                   </div>
+                  {message && (
+                    <p className="rounded-md bg-emerald-500/10 px-3 py-2 text-xs text-emerald-700">
+                      {message}
+                    </p>
+                  )}
+                  {otpSent && (
+                    <div className="space-y-1.5 pt-1">
+                      <label className="text-sm font-medium">Enter 6-digit OTP</label>
+                      <Input
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={6}
+                        placeholder="Enter 6-digit OTP"
+                        value={otp}
+                        onChange={(e) => setOtp(e.target.value)}
+                        required
+                      />
+                    </div>
+                  )}
                   <p className="text-xs text-muted-foreground">
                     Are you a registered user?{" "}
                     <Link href="/login" className="text-primary font-medium hover:underline">
@@ -230,8 +284,14 @@ export default function RegisterPage() {
                   </p>
                 </div>
 
-                <Button type="submit" className="w-full" size="lg">
-                  Start now
+                <Button type="submit" className="w-full" size="lg" disabled={loading}>
+                  {loading
+                    ? otpSent
+                      ? "Verifying..."
+                      : "Sending OTP..."
+                    : otpSent
+                    ? "Verify & Login"
+                    : "Start now"}
                 </Button>
 
                 <Button
