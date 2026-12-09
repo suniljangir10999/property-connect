@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "SJ Properties Group | Modern Real Estate Marketplace",
+  title: "SJ Properties Group | Nagaur, Jodhpur & Jaipur Real Estate Marketplace",
   description:
-    "Browse verified properties with complete privacy. Connect with dedicated agents for seamless buying and selling.",
+    "Free property listing & buying/selling/renting/leasing marketplace for Agricultural Land, Plots, Residential, Commercial, Industrial & Special Properties.",
 };
 
 export default function RootLayout({
@@ -16,11 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col antialiased">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
-      </body>
+      <body className="antialiased bg-slate-50 text-slate-900">{children}</body>
     </html>
   );
 }
